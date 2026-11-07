@@ -1,0 +1,17 @@
+[
+  {
+    "file": "gsm8k-train.jsonl",
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl",
+    "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  {
+    "file": "math-algebra-train-preview.json",
+    "url": "https://datasets-server.huggingface.co/rows?dataset=EleutherAI/hendrycks_math&config=algebra&split=train&offset=0&length=30",
+    "sha256": "510b3f898672aa6b251dcb1764141a500ce9b6a283f744fbcb4894ba619fb4fc"
+  },
+  {
+    "file": "math-practice-integers.jsonl",
+    "count": 7,
+    "selection": "First 30 algebra training rows; Level 4/5; plain boxed integer; no Asymptote diagrams. Biased diagnostic subset, not MATH benchmark."
+  }
+]

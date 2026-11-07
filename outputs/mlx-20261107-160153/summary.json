@@ -1,0 +1,8 @@
+{
+  "completed": 12,
+  "requested": 12,
+  "accuracy": 0.75,
+  "token_limit_rate": 0.16666666666666666,
+  "repetition_rate": 0.0,
+  "mean_tokens": 1179.25
+}
