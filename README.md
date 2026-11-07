@@ -1,8 +1,8 @@
 > **Current direction:** reproduce the authors' released Qwen3.5-0.8B patch.
 > Our earlier Qwen3-0.6B search remains below as a separate, unsuccessful adaptation.
 > Both reconstructed edited tensor hashes match the original release. The edited
-> model solved the first fixed practice question in 1,850 tokens; its paired
-> unedited run is still in progress. This is not a benchmark accuracy claim.
+> model solved the first fixed practice question in 1,850 tokens; the paired
+> base model also answered correctly in 3,199 tokens. This is not a benchmark accuracy claim.
 > See [original replication](outputs/ORIGINAL_REPLICATION.md).
 
 # Qwen Weight Lab
@@ -153,3 +153,7 @@ original **9/12**. All proposals were rejected; no validation data was used.
 Stored proposal source and evaluation traces are in
 `outputs/agent-search-20261107-173421/`. The partially evaluated third candidate
 is explicitly marked as such. Baseline is still the best candidate.
+
+Local follow-up: three fixed MATH practice questions, one sample per arm, paired
+per question, up to 32,768 tokens and a three-hour wall-time budget. This is not
+a full benchmark replication. Cloud GPU submission is deferred at the user's request.

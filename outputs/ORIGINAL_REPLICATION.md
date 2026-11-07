@@ -98,3 +98,19 @@ Takehi, Teoh, Zhang and Khattab (2026),
 https://rikiyat.github.io/blog/weight-space-programming/ .
 Authors' scripts are MIT; logs and released edit data are CC BY 4.0. Third-party
 datasets retain their own licenses. Qwen model weights are Apache 2.0.
+
+## Local comparison completed
+
+The first released GSM8K practice question was answered correctly by both arms:
+base 3,199 tokens, edited 1,850 tokens (42.2% fewer). Neither hit the 32,768 cap.
+This demonstrates completion efficiency on one question, not an accuracy gain.
+
+The next local smoke uses the first three released MATH training questions,
+chosen in advance, one sample each. Each question runs edited then base with
+the published 32,768-token cap. The run has a three-hour wall-time budget and
+saves partial output without grading it as complete if the budget expires.
+No Hugging Face paid job is being submitted.
+
+```sh
+work/replication-venv/bin/python outputs/reproduce_original.py --dataset math --limit 3 --samples 1 --max-tokens 32768 --wall-minutes 180
+```

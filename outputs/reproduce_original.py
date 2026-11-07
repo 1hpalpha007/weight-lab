@@ -41,9 +41,14 @@ def original_grader():
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--max-tokens',type=int,default=32768)
+    p.add_argument('--dataset',choices=['gsm8k','math'],default='gsm8k')
+    p.add_argument('--offset',type=int,default=0)
     p.add_argument('--limit',type=int,default=1)
     p.add_argument('--samples',type=int,default=1)
     p.add_argument('--arms',choices=['both','base','edited'],default='both')
+    p.add_argument('--out',type=Path)
+    p.add_argument('--resume',action='store_true')
+    p.add_argument('--wall-minutes',type=float,default=360,help='Save partial output and stop at this runtime budget')
     args=p.parse_args()
     import mlx.core as mx
     from mlx_lm import load,stream_generate
@@ -52,7 +57,9 @@ def main():
     import st_numpy as S
     from apply_edit import rebuild
     checkpoint=ROOT/'work/replication-hf/hub/models--Qwen--Qwen3.5-0.8B/snapshots'/REVISION
-    out=ROOT/'outputs'/('original-replication-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir()
+    started_run=time.monotonic()
+    out=args.out or ROOT/'outputs'/('original-replication-'+time.strftime('%Y%m%d-%H%M%S'))
+    out.mkdir(parents=True,exist_ok=args.resume)
     manifest=json.loads((SOURCE/'exp8_math/runs/p50c/edit/manifest.json').read_text())
     edits=np.load(SOURCE/'exp8_math/runs/p50c/edit/edit.npz')
     model,tokenizer=load(str(checkpoint))
@@ -83,23 +90,31 @@ def main():
             'Practice smoke sample, not MATH-500/GSM8K benchmark accuracy.',
             'Original mcqa loop-statistics import omitted; grading function bodies retained.',
             'One sample per item by default; original GSM8K evaluation used two and MATH-500 four.'])
-    (out/'metadata.json').write_text(json.dumps(metadata,indent=2))
+    if args.resume and (out/'metadata.json').exists():
+        old=json.loads((out/'metadata.json').read_text())
+        for key in ('max-tokens','dataset','offset','limit','samples','arms'):
+            field=key.replace('-','_')
+            if old['settings'].get(field, 'gsm8k' if field=='dataset' else 0 if field=='offset' else None)!=vars(args)[field]:
+                raise ValueError(f'Resume setting differs: {field}')
+    else:(out/'metadata.json').write_text(json.dumps(metadata,indent=2,default=str))
     grader=original_grader()
     assert grader['is_correct'](grader['extract']('\\boxed{4}')[0],'4')
     assert not grader['is_correct'](grader['extract']('\\boxed{5}')[0],'4')
-    with (SOURCE/'exp8_math/practice/gsm8k_train.jsonl').open() as f:
+    with (SOURCE/f'exp8_math/practice/{args.dataset}_train.jsonl').open() as f:
         import itertools
-        items=[json.loads(s) for s in itertools.islice(f,args.limit)]
-    all_rows=[]
-    for arm in (['edited','base'] if args.arms=='both' else [args.arms]):
-        for layer,weight in (edited if arm=='edited' else original).items():
-            model.model.layers[layer].mlp.down_proj.weight=weight
-        mx.eval(model.parameters());mx.clear_cache()
-        for item in items:
+        items=[json.loads(s) for s in itertools.islice(f,args.offset,args.offset+args.limit)]
+    all_rows=[json.loads(s) for s in (out/'traces.jsonl').open()] if args.resume and (out/'traces.jsonl').exists() else []
+    completed={(r['arm'],r['id'],r['sample']) for r in all_rows}
+    for item in items:
+        for arm in (['edited','base'] if args.arms=='both' else [args.arms]):
+            for layer,weight in (edited if arm=='edited' else original).items():
+                model.model.layers[layer].mlp.down_proj.weight=weight
+            mx.eval(model.parameters());mx.clear_cache()
             prompt=tokenizer.apply_chat_template([dict(role='user',content=grader['build_prompt'](item['problem']))],
                 tokenize=False,add_generation_prompt=True,enable_thinking=True)
             prompt_ids=tokenizer.encode(prompt,add_special_tokens=False)
             for sample in range(args.samples):
+                if (arm,item['id'],sample) in completed:continue
                 mx.random.seed(sample)
                 penalty=make_presence_penalty(1.5,context_size=32768)
                 def output_presence(tokens,logits):
@@ -115,6 +130,11 @@ def main():
                     chunks.append(response.text)
                     if response.generation_tokens%256==0:
                         print(f'{arm} {item["id"]}: {response.generation_tokens} tokens, {response.generation_tps:.1f} tokens/s',flush=True)
+                        (out/'partial.json').write_text(json.dumps(dict(arm=arm,id=item['id'],sample=sample,
+                            output_tokens=response.generation_tokens,response=''.join(chunks),status='in_progress')))
+                        if time.monotonic()-started_run>=args.wall_minutes*60:
+                            print('Wall-time budget reached; partial output saved without scoring it as a completed answer.',flush=True)
+                            return
                 text=''.join(chunks)
                 pred,_=grader['extract'](text)
                 row=dict(arm=arm,id=item['id'],sample=sample,problem=item['problem'],gold=item['answer'],
@@ -122,6 +142,7 @@ def main():
                     output_tokens=response.generation_tokens,finish_reason=response.finish_reason,
                     seconds=time.perf_counter()-started)
                 all_rows.append(row)
+                (out/'partial.json').unlink(missing_ok=True)
                 with (out/'traces.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
                 summary=[]
                 for name in ['base','edited']:

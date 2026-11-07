@@ -1,5 +1,12 @@
 [
   {
+    "arm": "base",
+    "n": 1,
+    "correct": 1,
+    "cap_hits": 0,
+    "mean_tokens": 3199.0
+  },
+  {
     "arm": "edited",
     "n": 1,
     "correct": 1,
