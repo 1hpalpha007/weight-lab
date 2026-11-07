@@ -112,3 +112,21 @@ The non-thinking inference-setting control on the same three questions scored
 1/3 with zero cap hits and 224–389 tokens per answer. It solved the shoe question
 but failed the other two. This uses the respective recommended sampling settings
 (mode and sampling recipe change together), and is not a general improvement claim.
+
+## General LLM as the editor
+
+The new controller uses an authenticated Codex CLI to search actual model code,
+inspect real sampled weights and failure traces, and author its own Python
+weight transformations. This is a bounded repeated search, not a predefined
+sequence of projection edits. The target model stays local.
+
+```sh
+python outputs/test_agent_harness.py
+python outputs/agent_loop.py --iterations 3
+```
+
+See [controller protocol](outputs/AGENT_LOOP.md). Seven local invariant tests
+pass. The first independent LLM-authored candidate attenuates eight MLP neurons
+by 5%; its accuracy is under evaluation, not an established gain. Failed or tied
+candidates are discarded; higher discovery accuracy is followed by a separate
+validation check. No permanent scheduling or background service is installed.
