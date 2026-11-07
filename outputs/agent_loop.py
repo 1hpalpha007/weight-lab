@@ -161,6 +161,7 @@ Current round {iteration}/{args.iterations}. Be specific about why your code cha
                     subprocess.run(command,input=prompt,text=True,cwd=context,stdout=log,stderr=subprocess.STDOUT,
                         check=True,timeout=args.editor_timeout)
             proposal=json.loads((iteration_path/'proposal.json').read_text())
+            shutil.copy2(iteration_path/'proposal.json',context/f'round-{iteration:02}-proposal.json')
             resolve_references(context,proposal['code_refs'])
             code=checked_code(proposal['patch_code'])
             candidate=iteration_path/'candidate.py';candidate.write_text(code)
