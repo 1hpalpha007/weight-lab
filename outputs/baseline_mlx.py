@@ -15,6 +15,8 @@ def main():
     p.add_argument('--limit', type=int, default=12)
     p.add_argument('--offset', type=int, default=0)
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--edit', choices=['none', 'projection', 'random'], default='none')
+    p.add_argument('--strength', type=float, default=1.0)
     p.add_argument('--max-tokens', type=int, default=2048)
     p.add_argument('--mode', choices=['thinking', 'nonthinking'], default='thinking')
     args = p.parse_args()
@@ -42,9 +44,11 @@ def main():
                 answer=int(item['answer'].split('####')[-1].strip().replace(',', ''))))
     out = ROOT/'outputs'/('mlx-'+time.strftime('%Y%m%d-%H%M%S'))
     out.mkdir()
+    from weight_edit import apply_edit
+    edit_metadata = apply_edit(model, tokenizer, args.edit, out, args.strength)
     metadata = dict(args=vars(args), revision=revision, backend='mlx',
         mlx=importlib.metadata.version('mlx'), mlx_lm=importlib.metadata.version('mlx-lm'),
-        data_sha256=data_digest, quantized=False, seed=args.seed,
+        data_sha256=data_digest, quantized=False, seed=args.seed, edit=edit_metadata,
         caveats='Training split only. One seed. Different runtime from PyTorch; rerun baseline and edits in this same runtime. A token cap is not evidence of a loop.')
     (out/'metadata.json').write_text(json.dumps(metadata, indent=2))
     rows = []
