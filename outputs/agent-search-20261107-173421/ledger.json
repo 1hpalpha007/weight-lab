@@ -1,0 +1,67 @@
+[
+  {
+    "round": 1,
+    "hypothesis": "Attenuating eight sampled MLP neurons with the strongest joint positive down-to-gate and down-to-up cosine alignment by 5% may reduce reinforcement of already represented features and improve completion within the fixed budget. This is a structural hypothesis, not an identified reasoning circuit. It is falsified as an accuracy improvement if evaluation yields no increase over 9/12 correct.",
+    "code_refs": [
+      "model_code/qwen3.py:93-98 \u2014 paired gate/up rows produce neuron activations; down-projection columns determine their residual contributions.",
+      "model_code/qwen3.py:120-124 \u2014 MLP outputs are added to the residual stream.",
+      "weight-probe/weights.json \u2014 sampled indices and original checkpoint statistics.",
+      "weight-probe/sampled-weights.npz \u2014 paired weights used for cosine calculations."
+    ],
+    "result": {
+      "completed": 12,
+      "requested": 12,
+      "correct": 5,
+      "accuracy": 0.4166666666666667,
+      "mean_tokens": 1188.1666666666667,
+      "cap_hits": 4
+    },
+    "promoted_for_discovery": false,
+    "champion_steps": 0
+  },
+  {
+    "round": 2,
+    "hypothesis": "The eight jointly gate/up-aligned neurons attenuated in round 1 may support useful feature retention. Increasing their down-projection gain by 1.5625% may improve final-answer accuracy by strengthening those contributions. Round 1's damage motivates this opposite-direction test but does not establish that amplification helps. The improvement hypothesis is falsified if the unchanged evaluation produces no increase over 9/12 correct.",
+    "code_refs": [
+      "model_code/qwen3.py:93-98 \u2014 gate/up rows produce each neuron's activation; the corresponding down column determines its output contribution.",
+      "model_code/qwen3.py:120-123 \u2014 the MLP output is added to the residual stream.",
+      "feedback.json:history[0] \u2014 5% attenuation scored 5/12; no champion was promoted.",
+      "weight-probe/weights.json:layers \u2014 sampled neuron indices and column norms.",
+      "weight-probe/sampled-weights.npz \u2014 paired gate/up/down arrays used for alignment calculations."
+    ],
+    "result": {
+      "completed": 12,
+      "requested": 12,
+      "correct": 8,
+      "accuracy": 0.6666666666666666,
+      "mean_tokens": 1176.9166666666667,
+      "cap_hits": 3
+    },
+    "promoted_for_discovery": false,
+    "champion_steps": 0
+  },
+  {
+    "round": 3,
+    "hypothesis": "Sharpening the SiLU gate of layer 26 neuron 648 with reciprocal up-projection compensation may improve feature selectivity and final-answer accuracy without broadly changing MLP output gain. Select this neuron because it has the strongest negative gate/up cosine among the supplied samples, not because it is an established reasoning circuit. The accuracy hypothesis is falsified if unchanged evaluation yields no increase over the baseline 9/12 correct.",
+    "code_refs": [
+      "model_code/qwen3.py:93-98 \u2014 gate/up weight rows define each neuron's multiplicative SiLU response.",
+      "model_code/qwen3.py:120-123 \u2014 the down-projected neuron response enters the residual stream.",
+      "weight-probe/weights.json:scope \u2014 samples comprise the 64 largest down-column norms per layer.",
+      "weight-probe/sampled-weights.npz:layer_26_neuron_ids, layer_26_gate, layer_26_up, layer_26_down",
+      "feedback.json:history \u2014 both previous down-column gain edits reduced accuracy; champion_steps remains zero."
+    ],
+    "result": {
+      "completed": 11,
+      "requested": 12,
+      "correct": 8,
+      "accuracy": 0.7272727272727273,
+      "mean_tokens": 985.3636363636364,
+      "cap_hits": 1,
+      "max_possible_correct": 9,
+      "compared_correct_threshold": 9,
+      "early_rejected": true
+    },
+    "promoted_for_discovery": false,
+    "champion_steps": 0
+  }
+]

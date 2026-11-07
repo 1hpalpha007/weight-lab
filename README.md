@@ -135,3 +135,14 @@ Runtime correction: the execution host reports an Apple M3 with **8 GB** RAM,
 not the 16 GB initially supplied. The evaluator now materializes weight arrays
 lazily and GPU jobs run sequentially. `activation_probe.py` adds observational
 MLP evidence for the next LLM search round; it does not establish causality.
+
+### First completed general-LLM search
+
+Codex searched the actual source and analyzed raw sampled weights with NumPy.
+It proposed three transformations independently. Results on the same 12 practice
+questions: **5/12**, **8/12**, and **8/11 completed with a maximum possible 9/12**.
+The third was pruned because even a correct final answer could not beat the
+original **9/12**. All proposals were rejected; no validation data was used.
+Stored proposal source and evaluation traces are in
+`outputs/agent-search-20261107-173421/`. The partially evaluated third candidate
+is explicitly marked as such. Baseline is still the best candidate.

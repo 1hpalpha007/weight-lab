@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "completed": 12,
+    "requested": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "mean_tokens": 1179.25
+  },
+  "discovery_best": {
+    "completed": 12,
+    "requested": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "mean_tokens": 1179.25
+  },
+  "accepted_chain": [],
+  "status": "no_discovery_improvement",
+  "general_accuracy_improvement_established": false
+}

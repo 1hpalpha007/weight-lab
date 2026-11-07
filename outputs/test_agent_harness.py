@@ -7,7 +7,7 @@ import mlx.core as mx
 import mlx.nn as nn
 import numpy as np
 from agent_loop import checked_code,resolve_references
-from evaluate_candidate import patch_model,matched_random_control
+from evaluate_candidate import patch_model,matched_random_control,summarize
 
 
 class Body(nn.Module):
@@ -23,6 +23,14 @@ class Tiny(nn.Module):
 
 
 class HarnessTests(unittest.TestCase):
+    def test_pruning_uses_best_possible_final_correct_count(self):
+        rows=[dict(correct=i<8,output_tokens=10,hit_token_limit=False) for i in range(11)]
+        summary=summarize(rows,12,must_beat=9)
+        self.assertEqual(summary['max_possible_correct'],9)
+        self.assertTrue(summary['early_rejected'])
+        self.assertEqual(summary['completed'],11)
+        self.assertFalse(summarize(rows[:9],12,must_beat=9)['early_rejected'])
+        self.assertFalse(summarize(rows,12)['early_rejected'])
     def apply(self,model,code,budget=10):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'candidate.py';path.write_text(checked_code(code))

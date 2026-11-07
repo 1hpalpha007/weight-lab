@@ -14,6 +14,17 @@ from phase1 import ROOT, repeated, score
 REVISION = 'c1899de289a04d12100db370d81485cdf75e47ca'
 
 
+def summarize(rows,total,must_beat=None):
+    correct=sum(row['correct'] for row in rows)
+    maximum=correct+total-len(rows)
+    return dict(completed=len(rows),requested=total,correct=correct,
+        accuracy=correct/len(rows) if rows else None,
+        mean_tokens=sum(row['output_tokens'] for row in rows)/len(rows) if rows else None,
+        cap_hits=sum(row['hit_token_limit'] for row in rows),max_possible_correct=maximum,
+        compared_correct_threshold=must_beat,
+        early_rejected=must_beat is not None and len(rows)<total and maximum<=must_beat)
+
+
 class WeightView(Mapping):
     """Materialize only requested tensors instead of duplicating all model weights."""
     def __init__(self,parameters):
@@ -125,6 +136,7 @@ def main():
     p.add_argument('--describe-only',action='store_true')
     p.add_argument('--matched-random',action='store_true')
     p.add_argument('--resume',action='store_true',help='Continue a partial run with identical code/data/settings')
+    p.add_argument('--must-beat',type=int,help='Discovery-only early rejection when a strict accuracy gain becomes impossible')
     args=p.parse_args()
     import mlx.core as mx
     from mlx_lm import load,stream_generate
@@ -157,6 +169,11 @@ def main():
     completed={row['id'] for row in rows}
     for i,item in enumerate(data[args.offset:args.offset+args.limit],args.offset):
         if f'gsm8k-train-{i:04}' in completed:continue
+        summary=summarize(rows,args.limit,args.must_beat)
+        if summary['early_rejected']:
+            (args.out/'summary.json').write_text(json.dumps(summary,indent=2))
+            print(f"Early rejection: at most {summary['max_possible_correct']}/{args.limit} correct; must exceed {args.must_beat}",flush=True)
+            break
         mx.random.seed(args.seed)
         prompt=tokenizer.apply_chat_template([dict(role='user',content=item['question']+
             '\nEnd your answer with FINAL: followed by the integer answer.')],
@@ -174,10 +191,7 @@ def main():
             hit_token_limit=response.finish_reason=='length',repeated=repeated(ids),seconds=time.perf_counter()-started)
         rows.append(row)
         with (args.out/'traces.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
-        summary=dict(completed=len(rows),requested=args.limit,correct=sum(r['correct'] for r in rows),
-            accuracy=sum(r['correct'] for r in rows)/len(rows),
-            mean_tokens=sum(r['output_tokens'] for r in rows)/len(rows),
-            cap_hits=sum(r['hit_token_limit'] for r in rows))
+        summary=summarize(rows,args.limit,args.must_beat)
         (args.out/'summary.json').write_text(json.dumps(summary,indent=2))
         print(f"{row['id']} correct={correct} tokens={row['output_tokens']}",flush=True)
 

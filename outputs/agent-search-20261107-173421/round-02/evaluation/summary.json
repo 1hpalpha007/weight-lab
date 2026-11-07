@@ -1,0 +1,8 @@
+{
+  "completed": 12,
+  "requested": 12,
+  "correct": 8,
+  "accuracy": 0.6666666666666666,
+  "mean_tokens": 1176.9166666666667,
+  "cap_hits": 3
+}

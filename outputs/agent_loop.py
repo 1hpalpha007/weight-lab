@@ -48,17 +48,18 @@ def resolve_references(context,references):
     return resolved
 
 
-def evaluate(out,patches,args,offset=0,limit=None,matched_random=False):
+def evaluate(out,patches,args,offset=0,limit=None,matched_random=False,must_beat=None):
     command=[sys.executable,str(ROOT/'outputs/evaluate_candidate.py'),'--out',str(out),
         '--offset',str(offset),'--limit',str(limit or args.limit),'--seed',str(args.seed),
         '--max-tokens',str(args.max_tokens)]
     if out.exists():command.append('--resume')
     for patch in patches:command.extend(['--patch',str(patch)])
     if matched_random:command.append('--matched-random')
+    if must_beat is not None:command.extend(['--must-beat',str(must_beat)])
     with out.with_suffix('.log').open('a') as log:
         subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=args.eval_timeout)
     summary=json.loads((out/'summary.json').read_text())
-    if summary['completed']!=summary['requested']:
+    if summary['completed']!=summary['requested'] and not summary.get('early_rejected'):
         raise ValueError('Incomplete evaluation cannot be promoted')
     return summary
 
@@ -176,7 +177,7 @@ Current round {iteration}/{args.iterations}. Be specific about why your code cha
             resolve_references(context,proposal['code_refs'])
             code=checked_code(proposal['patch_code'])
             candidate=iteration_path/'candidate.py';candidate.write_text(code)
-            result=evaluate(iteration_path/'evaluation',chain+[candidate],args)
+            result=evaluate(iteration_path/'evaluation',chain+[candidate],args,must_beat=best['correct'])
             # Discovery only: ties and latency-only gains are not accuracy improvements.
             promoted=result['correct']>best['correct']
             if promoted:

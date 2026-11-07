@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Sharpening the SiLU gate of layer 26 neuron 648 with reciprocal up-projection compensation may improve feature selectivity and final-answer accuracy without broadly changing MLP output gain. Select this neuron because it has the strongest negative gate/up cosine among the supplied samples, not because it is an established reasoning circuit. The accuracy hypothesis is falsified if unchanged evaluation yields no increase over the baseline 9/12 correct.",
+  "code_refs": [
+    "model_code/qwen3.py:93-98 — gate/up weight rows define each neuron's multiplicative SiLU response.",
+    "model_code/qwen3.py:120-123 — the down-projected neuron response enters the residual stream.",
+    "weight-probe/weights.json:scope — samples comprise the 64 largest down-column norms per layer.",
+    "weight-probe/sampled-weights.npz:layer_26_neuron_ids, layer_26_gate, layer_26_up, layer_26_down",
+    "feedback.json:history — both previous down-column gain edits reduced accuracy; champion_steps remains zero."
+  ],
+  "evidence": "Read the model code, baseline traces, practice data, findings, feedback, and weight metadata; inspected paired arrays using NumPy. Across 1,792 sampled neurons, gate/up cosine ranges from -0.493788 to 0.644637, with median 0.001069. Layer 26 neuron 648 has the minimum cosine, gate norm 0.784346, up norm 1.141766, and down-column norm 1.196456. Anticorrelation motivates testing a change to their joint nonlinear response, but supplies no task-specific causal evidence. Previous attenuation scored 5/12 and amplification 8/12 versus baseline 9/12. On the original sampled rows, the proposed scaling changes 2,048 values after BF16 rounding. No forward passes were run.",
+  "expected_effect": "Writing z=gate(x) and v=up(x), the selected neuron's activation changes from z*v*sigmoid(z) to z*v*sigmoid(1.0625*z), before rounding. Negative-gate leakage decreases in magnitude, positive-gate responses increase near the threshold, and strongly positive responses remain approximately unchanged. Its down-projection direction stays fixed. Whether this improves answers is speculative and requires evaluator measurement. At most 2,048 scalars change, below the 596,049 limit.",
+  "patch_code": "def propose(weights):\n    gate_key = 'model.layers.26.mlp.gate_proj.weight'\n    up_key = 'model.layers.26.mlp.up_proj.weight'\n    gate = weights[gate_key]\n    up = weights[up_key]\n    if gate.shape != (3072, 1024) or up.shape != (3072, 1024):\n        raise ValueError('Unexpected Qwen3 MLP shapes')\n    new_gate = gate.copy()\n    new_up = up.copy()\n    scale = np.float32(1.0625)\n    new_gate[648, :] = gate[648, :] * scale\n    new_up[648, :] = up[648, :] / scale\n    return {gate_key: new_gate, up_key: new_up}"
+}

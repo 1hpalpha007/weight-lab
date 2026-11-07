@@ -1,0 +1,11 @@
+{
+  "completed": 11,
+  "requested": 12,
+  "correct": 8,
+  "accuracy": 0.7272727272727273,
+  "mean_tokens": 985.3636363636364,
+  "cap_hits": 1,
+  "max_possible_correct": 9,
+  "compared_correct_threshold": 9,
+  "early_rejected": true
+}
