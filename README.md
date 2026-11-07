@@ -1,3 +1,10 @@
+> **Current direction:** reproduce the authors' released Qwen3.5-0.8B patch.
+> Our earlier Qwen3-0.6B search remains below as a separate, unsuccessful adaptation.
+> Both reconstructed edited tensor hashes match the original release. The edited
+> model solved the first fixed practice question in 1,850 tokens; its paired
+> unedited run is still in progress. This is not a benchmark accuracy claim.
+> See [original replication](outputs/ORIGINAL_REPLICATION.md).
+
 # Qwen Weight Lab
 
 A hackathon investigation of direct, gradient-free weight editing with Qwen3-0.6B on Apple Silicon.

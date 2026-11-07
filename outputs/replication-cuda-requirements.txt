@@ -1,0 +1,8 @@
+# Versions from the released checkpoint's independent H200 reproduction.
+# Install in a separate Linux/NVIDIA environment, not on this Mac.
+vllm==0.33.0
+transformers==5.20.2
+math-verify==0.9.0
+datasets
+huggingface-hub
+numpy
