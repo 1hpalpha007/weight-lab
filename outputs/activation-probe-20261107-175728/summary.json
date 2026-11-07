@@ -1,0 +1,542 @@
+{
+  "sources": [
+    {
+      "label": "failed_thinking",
+      "source": "outputs/mlx-20261107-160620/traces.jsonl",
+      "source_sha256": "85a02eaaeec1b96bc66bbbd421701775efd93a9ea93141b6c519d18fcf40ef3d",
+      "response_tokens": 2048,
+      "thinking": true,
+      "original_correct": false
+    },
+    {
+      "label": "successful_nonthinking",
+      "source": "outputs/mlx-20261107-164317/traces.jsonl",
+      "source_sha256": "27f96630b58264ab7b2c0d76c184dab93b927532e1529b3501a8409485ea41b9",
+      "response_tokens": 375,
+      "thinking": false,
+      "original_correct": true
+    }
+  ],
+  "top_candidates": [
+    {
+      "layer": 27,
+      "neuron": 0,
+      "screening_score": 9.472444086946085,
+      "failed_early": 28.07950577144129,
+      "failed_late": 43.6460129754696,
+      "successful_nonthinking": 29.7389108530581
+    },
+    {
+      "layer": 27,
+      "neuron": 222,
+      "screening_score": 9.442954426833472,
+      "failed_early": 39.988941198672364,
+      "failed_late": 56.156237808903825,
+      "successful_nonthinking": 45.705737960145186
+    },
+    {
+      "layer": 27,
+      "neuron": 7,
+      "screening_score": 6.619884382843398,
+      "failed_early": 10.191960265455009,
+      "failed_late": 20.158757528105752,
+      "successful_nonthinking": 14.658729173923843
+    },
+    {
+      "layer": 27,
+      "neuron": 37,
+      "screening_score": 4.810925490919734,
+      "failed_early": 6.790324082551649,
+      "failed_late": 13.94402677532571,
+      "successful_nonthinking": 5.4937914780808494
+    },
+    {
+      "layer": 27,
+      "neuron": 78,
+      "screening_score": 2.8708454258980014,
+      "failed_early": 12.9294359240522,
+      "failed_late": 17.876644949381443,
+      "successful_nonthinking": 16.09492899443023
+    },
+    {
+      "layer": 26,
+      "neuron": 156,
+      "screening_score": 2.786700848011075,
+      "failed_early": 2.997182146996936,
+      "failed_late": 6.9804104581745605,
+      "successful_nonthinking": 1.5812727020355524
+    },
+    {
+      "layer": 27,
+      "neuron": 386,
+      "screening_score": 2.749849795373324,
+      "failed_early": 33.031396351959756,
+      "failed_late": 38.161433990183696,
+      "successful_nonthinking": 31.757534754740693
+    },
+    {
+      "layer": 21,
+      "neuron": 2244,
+      "screening_score": 2.2347382246332286,
+      "failed_early": 0.4968172598397693,
+      "failed_late": 3.09077269792429,
+      "successful_nonthinking": 0.3092619167495923
+    },
+    {
+      "layer": 26,
+      "neuron": 20,
+      "screening_score": 2.1717214720301357,
+      "failed_early": 6.254687742114584,
+      "failed_late": 9.810930475956184,
+      "successful_nonthinking": 9.31195394472126
+    },
+    {
+      "layer": 26,
+      "neuron": 121,
+      "screening_score": 2.1000730563123513,
+      "failed_early": 3.0310543036559636,
+      "failed_late": 6.163834733067067,
+      "successful_nonthinking": 5.267215133244728
+    },
+    {
+      "layer": 26,
+      "neuron": 1180,
+      "screening_score": 1.9981215908131618,
+      "failed_early": 3.650808643565857,
+      "failed_late": 6.732452421541737,
+      "successful_nonthinking": 1.2245494890823916
+    },
+    {
+      "layer": 27,
+      "neuron": 22,
+      "screening_score": 1.8176006660509765,
+      "failed_early": 3.582615684111424,
+      "failed_late": 6.415259669756296,
+      "successful_nonthinking": 5.365832720167163
+    },
+    {
+      "layer": 18,
+      "neuron": 2758,
+      "screening_score": 1.7183879109506053,
+      "failed_early": 0.3086936660667283,
+      "failed_late": 2.2616281701910435,
+      "successful_nonthinking": 0.26052859115467675
+    },
+    {
+      "layer": 27,
+      "neuron": 499,
+      "screening_score": 1.630078192435803,
+      "failed_early": 2.8107474772332637,
+      "failed_late": 5.30456149439328,
+      "successful_nonthinking": 2.758438235490059
+    },
+    {
+      "layer": 26,
+      "neuron": 17,
+      "screening_score": 1.5657622335837502,
+      "failed_early": 1.6960008782844938,
+      "failed_late": 3.936377237689147,
+      "successful_nonthinking": 3.8107514814906076
+    },
+    {
+      "layer": 20,
+      "neuron": 2868,
+      "screening_score": 1.4728184454961266,
+      "failed_early": 0.38305744807462627,
+      "failed_late": 2.1217739410122594,
+      "successful_nonthinking": 0.22991367720396588
+    },
+    {
+      "layer": 26,
+      "neuron": 4,
+      "screening_score": 1.4608667568475517,
+      "failed_early": 4.9455456398506135,
+      "failed_late": 7.384750725164366,
+      "successful_nonthinking": 8.115504722597688
+    },
+    {
+      "layer": 27,
+      "neuron": 113,
+      "screening_score": 1.4315810405119869,
+      "failed_early": 5.089052808664519,
+      "failed_late": 7.492935427995576,
+      "successful_nonthinking": 4.458332679462154
+    },
+    {
+      "layer": 26,
+      "neuron": 56,
+      "screening_score": 1.3788373496273818,
+      "failed_early": 1.4862145001019513,
+      "failed_late": 3.4577123277780073,
+      "successful_nonthinking": 2.7722310059144903
+    },
+    {
+      "layer": 25,
+      "neuron": 143,
+      "screening_score": 1.356671524611274,
+      "failed_early": 1.67771848094592,
+      "failed_late": 3.6568199518155264,
+      "successful_nonthinking": 3.7790998704351657
+    },
+    {
+      "layer": 27,
+      "neuron": 361,
+      "screening_score": 1.34013235558089,
+      "failed_early": 5.279256961864718,
+      "failed_late": 7.555749668038061,
+      "successful_nonthinking": 4.772062894818373
+    },
+    {
+      "layer": 25,
+      "neuron": 396,
+      "screening_score": 1.3059607021260387,
+      "failed_early": 3.1944770519103436,
+      "failed_late": 5.28919037969604,
+      "successful_nonthinking": 7.738409290483708
+    },
+    {
+      "layer": 27,
+      "neuron": 8,
+      "screening_score": 1.3050040728854924,
+      "failed_early": 9.953632393486714,
+      "failed_late": 12.313535157328431,
+      "successful_nonthinking": 12.757247382477779
+    },
+    {
+      "layer": 27,
+      "neuron": 267,
+      "screening_score": 1.2824500329247344,
+      "failed_early": 2.337459991185227,
+      "failed_late": 4.314673373621551,
+      "successful_nonthinking": 4.037221503486071
+    },
+    {
+      "layer": 19,
+      "neuron": 5,
+      "screening_score": 1.2515247729700956,
+      "failed_early": 3.7633848422472056,
+      "failed_late": 5.823672566444316,
+      "successful_nonthinking": 3.270046426987057
+    },
+    {
+      "layer": 26,
+      "neuron": 809,
+      "screening_score": 1.249751338408881,
+      "failed_early": 1.6472411582872581,
+      "failed_late": 3.487315630608663,
+      "successful_nonthinking": 1.207671961433295
+    },
+    {
+      "layer": 22,
+      "neuron": 2847,
+      "screening_score": 1.2304272446396374,
+      "failed_early": 0.2126487234545209,
+      "failed_late": 1.6059966183122718,
+      "successful_nonthinking": 0.23434162760547042
+    },
+    {
+      "layer": 25,
+      "neuron": 6,
+      "screening_score": 1.2149942901165156,
+      "failed_early": 4.697496439599945,
+      "failed_late": 6.757142525292416,
+      "successful_nonthinking": 6.577460685742321
+    },
+    {
+      "layer": 26,
+      "neuron": 61,
+      "screening_score": 1.1995278265343579,
+      "failed_early": 1.2716858820662722,
+      "failed_late": 2.9826466649718206,
+      "successful_nonthinking": 2.126926987607466
+    },
+    {
+      "layer": 20,
+      "neuron": 292,
+      "screening_score": 1.187911873132062,
+      "failed_early": 0.8981283321482749,
+      "failed_late": 2.5109402066576223,
+      "successful_nonthinking": 2.181312203732251
+    },
+    {
+      "layer": 26,
+      "neuron": 0,
+      "screening_score": 1.0869925216894425,
+      "failed_early": 5.012975011937004,
+      "failed_late": 6.890747807236465,
+      "successful_nonthinking": 5.518582784557865
+    },
+    {
+      "layer": 27,
+      "neuron": 435,
+      "screening_score": 1.0841644429368353,
+      "failed_early": 1.6635114143021248,
+      "failed_late": 3.2950228921468954,
+      "successful_nonthinking": 2.567003606950559
+    },
+    {
+      "layer": 22,
+      "neuron": 20,
+      "screening_score": 1.053118206294667,
+      "failed_early": 1.5066269700268045,
+      "failed_late": 3.07562624255581,
+      "successful_nonthinking": 2.2792492505872395
+    },
+    {
+      "layer": 22,
+      "neuron": 64,
+      "screening_score": 1.039795243209851,
+      "failed_early": 1.7360908570453848,
+      "failed_late": 3.3196692121725135,
+      "successful_nonthinking": 1.8583487777183716
+    },
+    {
+      "layer": 25,
+      "neuron": 342,
+      "screening_score": 1.0282304504653388,
+      "failed_early": 0.8225350488932861,
+      "failed_late": 2.2300244037290247,
+      "successful_nonthinking": 1.0054803876011282
+    },
+    {
+      "layer": 26,
+      "neuron": 216,
+      "screening_score": 1.0205393751678697,
+      "failed_early": 2.32492592457902,
+      "failed_late": 3.9466530506072672,
+      "successful_nonthinking": 3.243250276843047
+    },
+    {
+      "layer": 27,
+      "neuron": 31,
+      "screening_score": 1.008987058040005,
+      "failed_early": 4.470771975284151,
+      "failed_late": 6.206562634185389,
+      "successful_nonthinking": 2.9615989531060523
+    },
+    {
+      "layer": 22,
+      "neuron": 951,
+      "screening_score": 1.006350669464899,
+      "failed_early": 0.4453956072882619,
+      "failed_late": 1.7133532581453803,
+      "successful_nonthinking": 0.29635540207954425
+    },
+    {
+      "layer": 26,
+      "neuron": 23,
+      "screening_score": 1.0027831322696104,
+      "failed_early": 1.689210970663737,
+      "failed_late": 3.2183275066925887,
+      "successful_nonthinking": 1.250323069577765
+    },
+    {
+      "layer": 21,
+      "neuron": 414,
+      "screening_score": 0.9979547360458975,
+      "failed_early": 0.9975124475156569,
+      "failed_late": 2.408742305214359,
+      "successful_nonthinking": 0.2795266572218388
+    },
+    {
+      "layer": 16,
+      "neuron": 387,
+      "screening_score": 0.9956377352067263,
+      "failed_early": 0.25868440159418166,
+      "failed_late": 1.4339373404185842,
+      "successful_nonthinking": 0.24377799136931036
+    },
+    {
+      "layer": 26,
+      "neuron": 2879,
+      "screening_score": 0.9834205662085115,
+      "failed_early": 0.614854098858288,
+      "failed_late": 1.9141627249366424,
+      "successful_nonthinking": 0.3617056142907677
+    },
+    {
+      "layer": 24,
+      "neuron": 8,
+      "screening_score": 0.9581553434897891,
+      "failed_early": 1.3333806144549172,
+      "failed_late": 2.7552309268029056,
+      "successful_nonthinking": 3.359098523408262
+    },
+    {
+      "layer": 23,
+      "neuron": 2261,
+      "screening_score": 0.938618905138947,
+      "failed_early": 0.24499738163961382,
+      "failed_late": 1.353514774131888,
+      "successful_nonthinking": 0.2633357877132083
+    },
+    {
+      "layer": 25,
+      "neuron": 101,
+      "screening_score": 0.924661866208585,
+      "failed_early": 2.021267843799933,
+      "failed_late": 3.48259558857076,
+      "successful_nonthinking": 0.7378971699959195
+    },
+    {
+      "layer": 26,
+      "neuron": 11,
+      "screening_score": 0.9081568710752022,
+      "failed_early": 6.186857263865811,
+      "failed_late": 7.81405652065294,
+      "successful_nonthinking": 10.162721566039448
+    },
+    {
+      "layer": 18,
+      "neuron": 849,
+      "screening_score": 0.8778620093823389,
+      "failed_early": 0.46089102733403564,
+      "failed_late": 1.592774874731581,
+      "successful_nonthinking": 0.2776019928628387
+    },
+    {
+      "layer": 25,
+      "neuron": 272,
+      "screening_score": 0.8735998123400095,
+      "failed_early": 0.7171594217451496,
+      "failed_late": 1.9174936687597146,
+      "successful_nonthinking": 3.008903308791695
+    },
+    {
+      "layer": 23,
+      "neuron": 20,
+      "screening_score": 0.8735000427397016,
+      "failed_early": 2.816996899676951,
+      "failed_late": 4.267146426585913,
+      "successful_nonthinking": 4.0297730282234445
+    },
+    {
+      "layer": 21,
+      "neuron": 97,
+      "screening_score": 0.8691602202448755,
+      "failed_early": 2.494056831303274,
+      "failed_late": 3.91667968524866,
+      "successful_nonthinking": 3.7521523679190723
+    },
+    {
+      "layer": 22,
+      "neuron": 1527,
+      "screening_score": 0.8597873722287482,
+      "failed_early": 0.5531794140952861,
+      "failed_late": 1.6937707471867278,
+      "successful_nonthinking": 1.8083258939785833
+    },
+    {
+      "layer": 27,
+      "neuron": 118,
+      "screening_score": 0.8539705781155875,
+      "failed_early": 1.049308254100307,
+      "failed_late": 2.2939124168929403,
+      "successful_nonthinking": 2.5942155496883013
+    },
+    {
+      "layer": 25,
+      "neuron": 1749,
+      "screening_score": 0.8496608641878137,
+      "failed_early": 0.7952118155174901,
+      "failed_late": 1.9852186673568335,
+      "successful_nonthinking": 1.3370864871332013
+    },
+    {
+      "layer": 22,
+      "neuron": 1015,
+      "screening_score": 0.8381428119984804,
+      "failed_early": 0.2583098729622222,
+      "failed_late": 1.2672906817600311,
+      "successful_nonthinking": 0.2000338131672288
+    },
+    {
+      "layer": 27,
+      "neuron": 189,
+      "screening_score": 0.8325978778445918,
+      "failed_early": 1.2708006848610154,
+      "failed_late": 2.5228002854903906,
+      "successful_nonthinking": 3.430086958222848
+    },
+    {
+      "layer": 23,
+      "neuron": 1207,
+      "screening_score": 0.8273312766063913,
+      "failed_early": 1.03869948419882,
+      "failed_late": 2.2482595013443056,
+      "successful_nonthinking": 1.5810387691268781
+    },
+    {
+      "layer": 21,
+      "neuron": 174,
+      "screening_score": 0.8078933551915488,
+      "failed_early": 0.7145237785962664,
+      "failed_late": 1.8367076617611757,
+      "successful_nonthinking": 1.4012395585236712
+    },
+    {
+      "layer": 25,
+      "neuron": 1297,
+      "screening_score": 0.7857934262353461,
+      "failed_early": 0.9650410224942902,
+      "failed_late": 2.110196149529756,
+      "successful_nonthinking": 0.919879822712348
+    },
+    {
+      "layer": 22,
+      "neuron": 217,
+      "screening_score": 0.7746738763312674,
+      "failed_early": 1.114729506969752,
+      "failed_late": 2.2698484341308705,
+      "successful_nonthinking": 1.7614241921876745
+    },
+    {
+      "layer": 26,
+      "neuron": 288,
+      "screening_score": 0.7605002371760812,
+      "failed_early": 1.9275099192851144,
+      "failed_late": 3.1529335349655376,
+      "successful_nonthinking": 2.863762691923233
+    },
+    {
+      "layer": 17,
+      "neuron": 467,
+      "screening_score": 0.7518586973708717,
+      "failed_early": 0.2966097519232176,
+      "failed_late": 1.229805550494739,
+      "successful_nonthinking": 0.21124794064562957
+    },
+    {
+      "layer": 21,
+      "neuron": 2859,
+      "screening_score": 0.7460045138539733,
+      "failed_early": 0.46494448338201266,
+      "failed_late": 1.450134665653061,
+      "successful_nonthinking": 1.2479782009411235
+    },
+    {
+      "layer": 23,
+      "neuron": 1250,
+      "screening_score": 0.7202953170494945,
+      "failed_early": 1.212178530061617,
+      "failed_late": 2.3103875964225318,
+      "successful_nonthinking": 0.8628394710762699
+    },
+    {
+      "layer": 21,
+      "neuron": 2867,
+      "screening_score": 0.7186122834923626,
+      "failed_early": 0.5507475099902592,
+      "failed_late": 1.5283203253935052,
+      "successful_nonthinking": 0.32184838770472557
+    }
+  ],
+  "measurement": "Mean absolute SiLU(gate)*up neuron activation times norm of its down-projection column.",
+  "limitations": [
+    "Teacher-forced replay of existing generated text, not fresh generation.",
+    "Text is retokenized; token boundaries may differ from the original sampling run.",
+    "Early and late windows differ in context and token content; causality is not established.",
+    "Successful reference also changes thinking mode and token content.",
+    "Single question and seed; no generalization claim. Contribution norms ignore vector cancellation."
+  ]
+}
