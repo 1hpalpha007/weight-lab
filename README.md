@@ -107,3 +107,8 @@ Reproduce the exploratory edit and its random control:
 python outputs/baseline_mlx.py --dataset gsm8k --offset 9 --limit 3 --max-tokens 2048 --edit projection
 python outputs/baseline_mlx.py --dataset gsm8k --offset 9 --limit 3 --max-tokens 2048 --edit random
 ```
+
+The non-thinking inference-setting control on the same three questions scored
+1/3 with zero cap hits and 224–389 tokens per answer. It solved the shoe question
+but failed the other two. This uses the respective recommended sampling settings
+(mode and sampling recipe change together), and is not a general improvement claim.
