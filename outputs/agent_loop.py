@@ -52,9 +52,10 @@ def evaluate(out,patches,args,offset=0,limit=None,matched_random=False):
     command=[sys.executable,str(ROOT/'outputs/evaluate_candidate.py'),'--out',str(out),
         '--offset',str(offset),'--limit',str(limit or args.limit),'--seed',str(args.seed),
         '--max-tokens',str(args.max_tokens)]
+    if out.exists():command.append('--resume')
     for patch in patches:command.extend(['--patch',str(patch)])
     if matched_random:command.append('--matched-random')
-    with out.with_suffix('.log').open('w') as log:
+    with out.with_suffix('.log').open('a') as log:
         subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=args.eval_timeout)
     summary=json.loads((out/'summary.json').read_text())
     if summary['completed']!=summary['requested']:
@@ -66,6 +67,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--iterations',type=int,default=3)
     p.add_argument('--resume',type=Path,help='Resume an unvalidated search directory; iterations is total rounds')
+    p.add_argument('--activation-evidence',type=Path,help='Directory with activation-probe summary.json and activations.npz')
     p.add_argument('--limit',type=int,default=12)
     p.add_argument('--seed',type=int,default=42)
     p.add_argument('--max-tokens',type=int,default=2048)
@@ -93,6 +95,10 @@ def main():
     shutil.copy2(source,context/'model_code/qwen3.py')
     for name in ['weight_edit.py','phase1-findings.md']:
         shutil.copy2(ROOT/'outputs'/name,context/name)
+    if args.activation_evidence:
+        target=context/'activation-evidence';target.mkdir(exist_ok=True)
+        for name in ('summary.json','activations.npz'):
+            shutil.copy2(args.activation_evidence/name,target/name)
     (run/'schema.json').write_text(json.dumps(SCHEMA,indent=2))
     data=ROOT/'work/data/gsm8k-train.jsonl'
     # Only discovery examples go into the editor's context. Never copy validation traces there.
@@ -135,6 +141,11 @@ Inspect weight-probe/weights.json and sampled-weights.npz with Python/NumPy as n
 These contain actual weight statistics and paired gate/up/down weights for 64 sampled
 neurons per layer. They are original-checkpoint observations, not a discovered circuit.
 Python with NumPy is available at {sys.executable}. Do not run forward passes yourself.
+If activation-evidence exists, inspect its summary and arrays. They measure real
+MLP activity while replaying a failed trace and a successful reference. Prioritize
+testable behavioral evidence over raw weight cosine. Respect the listed confounds:
+teacher forcing, different token content, and thinking-mode differences mean these
+associations are not causal features. Explain how a proposed intervention tests them.
 Previous reflection-token projection and matched random edits damaged performance. Do not blindly repeat them.
 Goal: increase correct final answers on the discovery questions with unchanged prompts, sampling and token budget.
 Only propose changes to internal weight tensors; no gradients, optimizer, training loop, architecture or inference changes.

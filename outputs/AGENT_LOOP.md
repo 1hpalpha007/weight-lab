@@ -72,3 +72,19 @@ work/venv/bin/python outputs/agent_loop.py --resume outputs/agent-search-TIMESTA
 Do not run two controllers against the same directory. Completed validation is
 not reused for another adaptive search. Every candidate can be recreated from
 the original checkpoint and the retained proposal chain.
+
+## Activation evidence
+
+`activation_probe.py` replays an existing failed practice answer and a successful
+non-thinking reference to the same question. It records MLP activation statistics
+and ranks changes between early and late windows. Different token distributions
+and modes confound this comparison; it is screening evidence, not a causal circuit.
+Pass a completed probe directory with `--activation-evidence` when resuming search.
+
+The execution host reports Apple M3 and 8 GB memory (`hw.memsize=8589934592`),
+rather than the initially reported 16 GB. GPU jobs run sequentially. Weight views
+materialize only accessed tensors and retain at most four cached arrays; they do
+not duplicate all internal weights in float32.
+
+Partial evaluations can resume with the same data, patch hashes and sampling
+settings; completed answers are retained and skipped.

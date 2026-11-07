@@ -130,3 +130,8 @@ pass. The first independent LLM-authored candidate attenuates eight MLP neurons
 by 5%; its accuracy is under evaluation, not an established gain. Failed or tied
 candidates are discarded; higher discovery accuracy is followed by a separate
 validation check. No permanent scheduling or background service is installed.
+
+Runtime correction: the execution host reports an Apple M3 with **8 GB** RAM,
+not the 16 GB initially supplied. The evaluator now materializes weight arrays
+lazily and GPU jobs run sequentially. `activation_probe.py` adds observational
+MLP evidence for the next LLM search round; it does not establish causality.

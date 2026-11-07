@@ -1,5 +1,8 @@
 """Independent evaluator for an LLM-authored weight-only Python proposal."""
 import argparse
+from collections import OrderedDict
+from collections.abc import Mapping
+import gc
 import hashlib
 import json
 from pathlib import Path
@@ -11,15 +14,30 @@ from phase1 import ROOT, repeated, score
 REVISION = 'c1899de289a04d12100db370d81485cdf75e47ca'
 
 
+class WeightView(Mapping):
+    """Materialize only requested tensors instead of duplicating all model weights."""
+    def __init__(self,parameters):
+        self.parameters={name:value for name,value in parameters.items() if name.startswith('model.layers.')}
+        self.cache=OrderedDict()
+    def __iter__(self):return iter(self.parameters)
+    def __len__(self):return len(self.parameters)
+    def __getitem__(self,name):
+        import mlx.core as mx
+        if name not in self.cache:
+            value=np.array(self.parameters[name].astype(mx.float32))
+            value.flags.writeable=False
+            self.cache[name]=value
+            while len(self.cache)>4:self.cache.popitem(last=False)
+            mx.clear_cache()
+        return self.cache[name]
+
+
 def patch_model(model, code_path, max_changed=596049):
     import mlx.core as mx
     from mlx.utils import tree_flatten, tree_unflatten
     parameters = dict(tree_flatten(model.parameters()))
     # Exclude the embedding/readout: the first experiments concern internal layers.
-    weights = {name:np.array(value.astype(mx.float32)) for name,value in parameters.items()
-               if name.startswith('model.layers.')}
-    for value in weights.values():
-        value.flags.writeable = False
+    weights = WeightView(parameters)
     namespace = {'np':np}
     code = Path(code_path).read_text()
     exec(compile(code,str(code_path),'exec'),namespace)
@@ -106,16 +124,18 @@ def main():
     p.add_argument('--max-tokens',type=int,default=2048)
     p.add_argument('--describe-only',action='store_true')
     p.add_argument('--matched-random',action='store_true')
+    p.add_argument('--resume',action='store_true',help='Continue a partial run with identical code/data/settings')
     args=p.parse_args()
     import mlx.core as mx
     from mlx_lm import load,stream_generate
     from mlx_lm.sample_utils import make_sampler
-    args.out.mkdir(parents=True,exist_ok=False)
+    args.out.mkdir(parents=True,exist_ok=args.resume)
     model,tokenizer=load(str(ROOT/'work/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots'/REVISION))
     from mlx.utils import tree_flatten
     original=dict(tree_flatten(model.parameters())) if args.matched_random else None
     patch=[patch_model(model,path) for path in args.patch]
     random_control=matched_random_control(model,original,[t['tensor'] for step in patch for t in step['tensors']]) if args.matched_random else None
+    gc.collect();mx.clear_cache()
     if args.describe_only:
         describe_weights(model,args.out)
         print('Saved real weight statistics and sampled paired MLP weights',flush=True)
@@ -125,9 +145,18 @@ def main():
     metadata=dict(revision=REVISION,offset=args.offset,limit=args.limit,seed=args.seed,
         max_tokens=args.max_tokens,thinking=True,temperature=0.6,top_p=0.95,top_k=20,
         dataset_sha256=hashlib.sha256(data_path.read_bytes()).hexdigest(),patch=patch,matched_random=random_control)
-    (args.out/'metadata.json').write_text(json.dumps(metadata,indent=2))
-    rows=[]
+    if args.resume and (args.out/'metadata.json').exists():
+        previous=json.loads((args.out/'metadata.json').read_text())
+        for key in ('revision','offset','limit','seed','max_tokens','thinking','temperature','top_p','top_k','dataset_sha256'):
+            if previous[key]!=metadata[key]:raise ValueError(f'Resume setting differs: {key}')
+        if [x['code_sha256'] for x in previous['patch']] != [x['code_sha256'] for x in metadata['patch']]:
+            raise ValueError('Resume patch code differs')
+        if bool(previous.get('matched_random')) != bool(random_control):raise ValueError('Resume control differs')
+    else:(args.out/'metadata.json').write_text(json.dumps(metadata,indent=2))
+    rows=[json.loads(s) for s in (args.out/'traces.jsonl').read_text().splitlines()] if args.resume and (args.out/'traces.jsonl').exists() else []
+    completed={row['id'] for row in rows}
     for i,item in enumerate(data[args.offset:args.offset+args.limit],args.offset):
+        if f'gsm8k-train-{i:04}' in completed:continue
         mx.random.seed(args.seed)
         prompt=tokenizer.apply_chat_template([dict(role='user',content=item['question']+
             '\nEnd your answer with FINAL: followed by the integer answer.')],
