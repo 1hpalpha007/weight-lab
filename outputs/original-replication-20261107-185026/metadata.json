@@ -1,0 +1,38 @@
+{
+  "base": "Qwen/Qwen3.5-0.8B",
+  "base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "authors_logs_revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "settings": {
+    "max_tokens": 4096,
+    "dataset": "gsm8k",
+    "problem": "Solve for x: 3x + 7 = 22.",
+    "answer": "5",
+    "offset": 0,
+    "limit": 1,
+    "samples": 1,
+    "arms": "both",
+    "out": null,
+    "resume": false,
+    "wall_minutes": 20.0
+  },
+  "thinking": true,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "seed": 0,
+  "grading": "Original mathqa.extract and is_correct, math-verify 0.9.0",
+  "runtime": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.22.2",
+    "math-verify": "0.9.0"
+  },
+  "caveats": [
+    "Published patch replay, not a new LLM discovery.",
+    "MLX port on Mac; original evaluation used vLLM/CUDA. Numerical arithmetic and RNG differ.",
+    "Practice smoke sample, not MATH-500/GSM8K benchmark accuracy.",
+    "Original mcqa loop-statistics import omitted; grading function bodies retained.",
+    "One sample per item by default; original GSM8K evaluation used two and MATH-500 four."
+  ]
+}

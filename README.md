@@ -1,3 +1,10 @@
+## Working local demo
+
+Start `./outputs/demo-app/start.command`, then open http://127.0.0.1:8765.
+Recorded comparisons, real local inference, streaming token counts, cancellation
+and JSON export are implemented. See [demo guide](outputs/demo-app/README.md).
+The original checkpoint is never overwritten.
+
 > **Current direction:** reproduce the authors' released Qwen3.5-0.8B patch.
 > Our earlier Qwen3-0.6B search remains below as a separate, unsuccessful adaptation.
 > Both reconstructed edited tensor hashes match the original release. The edited
