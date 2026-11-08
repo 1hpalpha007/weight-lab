@@ -30,5 +30,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  connection.emit({type:'done',status:'complete',results:rows,save_path:'outputs/test-run'});
  assert.equal(elements.run.disabled,false);assert.equal(elements.saving.textContent,'38%');
  elements.download.onclick();const saved=JSON.parse(await download.text());assert.equal(saved.source,'live');assert.equal(saved.results.length,2);
+ vm.runInContext("arms={base:{done:true,correct:false,predicted:null,finish_reason:'length',output_tokens:512},edited:{done:true,correct:false,predicted:null,finish_reason:'length',output_tokens:512}};update('base');update('edited');verdict();",context);
+ assert.equal(elements['base-status'].textContent,'Token limit reached');assert.equal(elements['verdict-title'].textContent,'Token budget reached');
  console.log('Client state, recorded/live separation, streaming updates and JSON export passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
